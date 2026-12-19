@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────
+   OBSIDIAN STUDIO & SIGNAL EMBER — design tokens (Tailwind v4)
+   These generate utilities: bg-obsidian, text-bone, border-hairline,
+   text-ember, font-display, font-mono, etc.
+   ─────────────────────────────────────────────────────────── */
+@theme {
+  --color-obsidian: #0a0a0c;
+  --color-graphite: #141417;
+  --color-lift: #1c1c21;
+  --color-hairline: #26262c;
+  --color-bone: #f4f3ef;
+  --color-ash: #8e8e98;
+  --color-ember: #ff5a1f;
+
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-studio: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-pulse-ember: pulse-ember 1.8s ease-in-out infinite;
+
+  @keyframes pulse-ember {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.55); }
+    50% { opacity: 0.85; box-shadow: 0 0 0 7px rgba(255, 90, 31, 0); }
+  }
+}
+
+/* ─────────────────────────── BASE ─────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--color-obsidian);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: #26262c #0a0a0c;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-obsidian);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+  }
+
+  /* Obsidian scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-obsidian); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-hairline);
+    border: 2px solid var(--color-obsidian);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a42; }
+}
+
+/* ───────────────────── FILM GRAIN OVERLAY ─────────────────────
+   Static (no animation) so it costs nothing per frame. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  opacity: 0.055;
+  background-size: 220px 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ───────────────────── LENIS (inlined) ───────────────────── */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Boot lock (Loader adds this class while the curtain is up) */
+html.is-loading { overflow: hidden; }
+
+/* ───────────── CUSTOM CURSOR (fine pointers only) ─────────────
+   CustomCursor adds .has-custom-cursor to <html> once mounted. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ───────────────────── COMPONENT CLASSES ───────────────────── */
+@layer components {
+  .container-studio {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  /* JetBrains Mono uppercase micro-label */
+  .micro-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.88;
+    text-transform: uppercase;
+    font-size: clamp(3.25rem, 12.5vw, 12rem);
+  }
+
+  .display-lg {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+    text-transform: uppercase;
+    font-size: clamp(2.5rem, 8vw, 7rem);
+  }
+
+  .display-md {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-size: clamp(1.75rem, 4vw, 3.25rem);
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Loader: scanline texture + moving sweep + glitch jitter */
+  .scanlines {
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(244, 243, 239, 1) 0,
+      rgba(244, 243, 239, 1) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  }
+
+  .scan-sweep {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-ember), transparent);
+    opacity: 0.4;
+    animation: scan-sweep 0.9s linear infinite;
+    will-change: transform;
+  }
+
+  .glitch-jitter {
+    animation: glitch-jitter 0.42s steps(1, end) infinite;
+  }
+}
+
+@keyframes scan-sweep {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(100vh); }
+}
+
+@keyframes glitch-jitter {
+  0%, 100% { transform: translate(0, 0); text-shadow: none; }
+  18% { transform: translate(-3px, 0); text-shadow: 3px 0 var(--color-ember); }
+  22% { transform: translate(0, 0); text-shadow: none; }
+  58% { transform: translate(2px, 1px); text-shadow: -3px 0 rgba(244, 243, 239, 0.55); }
+  62% { transform: translate(0, 0); text-shadow: none; }
+  84% { transform: translate(-1px, -1px); text-shadow: 2px 0 var(--color-ember); }
+  88% { transform: translate(0, 0); text-shadow: none; }
+}
+
+/* ───────────────────── REDUCED MOTION ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scan-sweep, .glitch-jitter { animation: none !important; }
+}
