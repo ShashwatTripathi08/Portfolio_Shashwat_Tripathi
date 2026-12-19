@@ -72,6 +72,7 @@ export default function MorphSlider({
     const tintB = document.createElement('canvas');
 
     function makeCover(img) {
+      if (!W || !H) return null;
       const c = document.createElement('canvas');
       c.width = W;
       c.height = H;
@@ -102,12 +103,13 @@ export default function MorphSlider({
     }
 
     function drawIdle() {
+      if (!W || !H) return;
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = '#0A0A0C';
       ctx.fillRect(0, 0, W, H);
       const cv = covers[shown];
-      if (cv) ctx.drawImage(cv, 0, 0);
+      if (cv && cv.width > 0 && cv.height > 0) ctx.drawImage(cv, 0, 0);
     }
 
     function drawTransition(p) {

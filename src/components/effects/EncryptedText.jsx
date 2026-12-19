@@ -89,6 +89,10 @@ export default function EncryptedText({
     if (trigger === 'inView' && inView) run(delay);
   }, [trigger, inView, run, delay]);
 
+  useEffect(() => {
+    if (trigger === 'hover' || reduced) setDisplay(text);
+  }, [trigger, reduced, text]);
+
   useEffect(() => stop, [stop]);
 
   const onPointerEnter = (e) => {

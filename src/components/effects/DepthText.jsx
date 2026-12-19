@@ -26,7 +26,7 @@ function layerColor(d) {
 const faceStyle = {
   fontFamily: 'var(--font-display)',
   fontWeight: 800,
-  fontSize: 'clamp(4rem, 19vw, 20rem)',
+  fontSize: 'clamp(2.6rem, 15.5vw, 18rem)',
   letterSpacing: '-0.03em',
   lineHeight: 0.85,
   textTransform: 'uppercase',

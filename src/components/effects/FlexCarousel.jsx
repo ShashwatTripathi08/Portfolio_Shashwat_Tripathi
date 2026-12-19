@@ -218,7 +218,7 @@ export default function FlexCarousel({
         {list.map(({ item, k }) => {
           const isFocus = focused === k;
           const dim = focused !== null && !isFocus;
-          const primary = k < n;
+          const primary = k >= n && k < n * 2;
           return (
             <motion.article
               key={k}
@@ -278,7 +278,7 @@ export default function FlexCarousel({
                       <p className="max-w-xl text-sm leading-snug text-ash">{item.blurb}</p>
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
-                          to={item.link || '/lab'}
+                          to={item.id ? `/lab?exp=${item.id}` : item.link || '/lab'}
                           data-cursor="link"
                           className="micro-label border border-ember bg-ember px-3 py-2 text-obsidian transition-colors hover:border-bone hover:bg-bone"
                         >

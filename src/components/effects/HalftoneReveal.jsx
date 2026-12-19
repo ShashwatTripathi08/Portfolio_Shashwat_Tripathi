@@ -238,6 +238,7 @@ export default function HalftoneReveal({
 
     const local = (e) => {
       const rect = wrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
       return {
         x: ((e.clientX - rect.left) / rect.width) * W,
         y: ((e.clientY - rect.top) / rect.height) * H,
@@ -245,20 +246,22 @@ export default function HalftoneReveal({
     };
 
     const onEnter = (e) => {
-      const { x, y } = local(e);
+      const pt = local(e);
+      if (!pt) return;
       if (ptr.hv === 0) {
-        ptr.x = x;
-        ptr.y = y;
+        ptr.x = pt.x;
+        ptr.y = pt.y;
       }
-      ptr.tx = x;
-      ptr.ty = y;
+      ptr.tx = pt.x;
+      ptr.ty = pt.y;
       ptr.target = 1;
       kick();
     };
     const onMove = (e) => {
-      const { x, y } = local(e);
-      ptr.tx = x;
-      ptr.ty = y;
+      const pt = local(e);
+      if (!pt) return;
+      ptr.tx = pt.x;
+      ptr.ty = pt.y;
       ptr.target = 1;
       kick();
     };
@@ -267,15 +270,16 @@ export default function HalftoneReveal({
       kick();
     };
     const onDown = (e) => {
-      const { x, y } = local(e);
-      ptr.tx = x;
-      ptr.ty = y;
+      const pt = local(e);
+      if (!pt) return;
+      ptr.tx = pt.x;
+      ptr.ty = pt.y;
       if (ptr.hv === 0) {
-        ptr.x = x;
-        ptr.y = y;
+        ptr.x = pt.x;
+        ptr.y = pt.y;
       }
       ptr.target = 1;
-      ripples.push({ x, y, t0: performance.now() });
+      ripples.push({ x: pt.x, y: pt.y, t0: performance.now() });
       if (ripples.length > 4) ripples.shift();
       kick();
     };
@@ -284,6 +288,7 @@ export default function HalftoneReveal({
       wrap.addEventListener('pointerenter', onEnter);
       wrap.addEventListener('pointermove', onMove);
       wrap.addEventListener('pointerleave', onLeave);
+      wrap.addEventListener('pointercancel', onLeave);
       wrap.addEventListener('pointerdown', onDown);
     }
 
@@ -328,6 +333,7 @@ export default function HalftoneReveal({
       wrap.removeEventListener('pointerenter', onEnter);
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
+      wrap.removeEventListener('pointercancel', onLeave);
       wrap.removeEventListener('pointerdown', onDown);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

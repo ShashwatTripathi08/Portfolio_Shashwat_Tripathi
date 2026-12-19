@@ -57,6 +57,7 @@ export default function ReflectiveCard({ className = '' }) {
   const wrapRef = useRef(null);
   const videoRef = useRef(null);
   const streamRef = useRef(null);
+  const mountedRef = useRef(true);
   const [status, setStatus] = useState('idle');
   const [stream, setStream] = useState(null);
 
@@ -123,10 +124,15 @@ export default function ReflectiveCard({ className = '' }) {
         video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 800 } },
         audio: false,
       });
+      if (!mountedRef.current) {
+        s.getTracks().forEach((t) => t.stop());
+        return;
+      }
       streamRef.current = s;
       setStream(s);
       setStatus('on');
     } catch (err) {
+      if (!mountedRef.current) return;
       const name = err && err.name;
       if (name === 'NotAllowedError' || name === 'SecurityError') setStatus('denied');
       else if (name === 'NotFoundError' || name === 'OverconstrainedError') setStatus('nocamera');
@@ -167,7 +173,13 @@ export default function ReflectiveCard({ className = '' }) {
     return () => io.disconnect();
   }, [stream]);
 
-  useEffect(() => stopStream, [stopStream]);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      stopStream();
+    };
+  }, [stopStream]);
 
   const on = status === 'on';
 

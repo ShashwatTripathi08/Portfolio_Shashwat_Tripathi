@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   motion,
   useMotionTemplate,
@@ -26,7 +27,7 @@ import { useFinePointer, usePrefersReducedMotion } from '../../context/CursorCon
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 function isInternal(href) {
-  return typeof href === 'string' && href.startsWith('/');
+  return typeof href === 'string' && href.startsWith('/') && !href.startsWith('//');
 }
 
 export default function TiltedCard({
@@ -39,6 +40,7 @@ export default function TiltedCard({
   notes,
   href,
   hrefLabel = 'Open ↗',
+  onPrimaryClick,
   secondaryHref,
   secondaryLabel = 'Source ↗',
   flipOnClick = true,
@@ -163,9 +165,9 @@ export default function TiltedCard({
     if (!to) return null;
     if (isInternal(to)) {
       return (
-        <a href={to} {...common}>
+        <Link to={to} {...common}>
           {label}
-        </a>
+        </Link>
       );
     }
     const isAnchor = to.startsWith('#');
@@ -272,7 +274,22 @@ export default function TiltedCard({
           </div>
 
           <div className="relative flex flex-wrap items-center gap-2">
-            {renderLink(href, hrefLabel, true)}
+            {onPrimaryClick ? (
+              <button
+                type="button"
+                tabIndex={flipped ? 0 : -1}
+                data-cursor="link"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onPrimaryClick();
+                }}
+                className="micro-label inline-flex items-center border border-ember bg-ember px-3 py-2 text-obsidian transition-colors hover:border-bone hover:bg-bone"
+              >
+                {hrefLabel}
+              </button>
+            ) : (
+              renderLink(href, hrefLabel, true)
+            )}
             {renderLink(secondaryHref, secondaryLabel, false)}
             <button
               type="button"

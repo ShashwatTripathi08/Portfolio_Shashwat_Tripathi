@@ -11,15 +11,16 @@
 
 /* ─────────────── EDITABLE CONTACT CONSTANTS ─────────────── */
 export const CONTACT = {
-  email: 'shashwattripathi.dev@gmail.com', // ← replace with preferred email
-  github: 'https://github.com/shashwattripathi', // ← replace with exact GitHub handle
-  linkedin: 'https://linkedin.com/in/shashwattripathi', // ← replace with exact LinkedIn URL
-  x: 'https://x.com/shashwattripathi', // ← replace with exact X handle (set '' to hide)
-  instagram: 'https://instagram.com/shashwattripathi', // ← replace with exact handle (set '' to hide)
+  email: 'shashwattripathi332@gmail.com',
+  github: 'https://github.com/ShashwatTripathi08',
+  linkedin:
+    'https://www.linkedin.com/in/shashwat-tripathi-656917433?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+  instagram:
+    'https://www.instagram.com/shashwat.tripathi18?gwpx=MWQwaGkwdGxlcXd5dA==',
 };
 
 /* Optional: real studio portrait URL (null = procedural artwork) */
-export const PORTRAIT_URL = null;
+export const PORTRAIT_URL = '';
 
 /* ─────────────── PROFILE ─────────────── */
 export const PROFILE = {
@@ -367,9 +368,8 @@ export const CONTACT_TOPICS = [
 export const SOCIAL_LINKS = [
   { label: 'GitHub', href: CONTACT.github },
   { label: 'LinkedIn', href: CONTACT.linkedin },
-  { label: 'X', href: CONTACT.x },
   { label: 'Instagram', href: CONTACT.instagram },
-].filter((l) => Boolean(l.href));
+].filter((link) => Boolean(link.href));
 
 /* ─────────────── HELPERS ─────────────── */
 export function getProjectBySlug(slug) {

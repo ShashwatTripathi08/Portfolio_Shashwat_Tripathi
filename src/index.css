@@ -96,6 +96,32 @@
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover { background: #3a3a42; }
+
+  /* Precision studio range sliders */
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 2px;
+    background: var(--color-hairline);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--color-ember);
+    border: 2px solid var(--color-obsidian);
+  }
+  input[type='range']::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--color-ember);
+    border: 2px solid var(--color-obsidian);
+  }
 }
 
 /* ───────────────────── FILM GRAIN OVERLAY ─────────────────────
@@ -156,7 +182,7 @@ html.is-loading { overflow: hidden; }
     letter-spacing: -0.03em;
     line-height: 0.88;
     text-transform: uppercase;
-    font-size: clamp(3.25rem, 12.5vw, 12rem);
+    font-size: clamp(2.35rem, 11vw, 11.5rem);
   }
 
   .display-lg {
@@ -165,7 +191,7 @@ html.is-loading { overflow: hidden; }
     letter-spacing: -0.03em;
     line-height: 0.92;
     text-transform: uppercase;
-    font-size: clamp(2.5rem, 8vw, 7rem);
+    font-size: clamp(2.15rem, 7.6vw, 6.75rem);
   }
 
   .display-md {
@@ -173,7 +199,7 @@ html.is-loading { overflow: hidden; }
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1;
-    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    font-size: clamp(1.6rem, 3.8vw, 3.15rem);
   }
 
   .no-scrollbar { scrollbar-width: none; }

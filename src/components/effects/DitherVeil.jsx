@@ -271,6 +271,7 @@ export default function DitherVeil({
 
     const cellPos = (e) => {
       const rect = wrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
       return {
         x: ((e.clientX - rect.left) / rect.width) * mw,
         y: ((e.clientY - rect.top) / rect.height) * mh,
@@ -280,6 +281,7 @@ export default function DitherVeil({
     const onMove = (e) => {
       if (!burnImg) return;
       const p = cellPos(e);
+      if (!p) return;
       if (last) stampLine(last.x, last.y, p.x, p.y);
       else stamp(p.x, p.y);
       last = p;
@@ -288,6 +290,7 @@ export default function DitherVeil({
     const onDown = (e) => {
       if (!burnImg) return;
       const p = cellPos(e);
+      if (!p) return;
       stamp(p.x, p.y);
       last = p;
       kick();
@@ -299,7 +302,7 @@ export default function DitherVeil({
     /* reduced motion: static dither, clean image while hovered (no animation) */
     const onEnterStatic = () => {
       showClean = true;
-      ctx.drawImage(clean, 0, 0);
+      if (clean.width > 0 && clean.height > 0) ctx.drawImage(clean, 0, 0);
     };
     const onLeaveStatic = () => {
       showClean = false;
@@ -313,6 +316,7 @@ export default function DitherVeil({
       wrap.addEventListener('pointermove', onMove);
       wrap.addEventListener('pointerdown', onDown);
       wrap.addEventListener('pointerleave', onLeave);
+      wrap.addEventListener('pointercancel', onLeave);
     }
 
     const ro = new ResizeObserver(() => {
@@ -354,6 +358,7 @@ export default function DitherVeil({
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerdown', onDown);
       wrap.removeEventListener('pointerleave', onLeave);
+      wrap.removeEventListener('pointercancel', onLeave);
       wrap.removeEventListener('pointerenter', onEnterStatic);
       wrap.removeEventListener('pointerleave', onLeaveStatic);
     };
